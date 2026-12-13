@@ -5,6 +5,7 @@ from rest_framework.response import Response
 
 from .models import Alerta, Equipamento, Medicao
 from .serializers import AlertaSerializer, EquipamentoSerializer, MedicaoSerializer
+from .alertas import verificar_medicao
 
 
 class EquipamentoViewSet(viewsets.ModelViewSet):
@@ -15,6 +16,17 @@ class EquipamentoViewSet(viewsets.ModelViewSet):
 class MedicaoViewSet(viewsets.ModelViewSet):
     queryset = Medicao.objects.all().order_by("-data_hora")
     serializer_class = MedicaoSerializer
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        equipamento = self.request.query_params.get("equipamento")
+        if equipamento:
+            queryset = queryset.filter(equipamento_id=equipamento)
+        return queryset
+
+    def perform_create(self, serializer):
+        medicao = serializer.save()
+        verificar_medicao(medicao)
 
 
 class AlertaViewSet(viewsets.ReadOnlyModelViewSet):
