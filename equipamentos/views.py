@@ -3,6 +3,7 @@ from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from .alertas import verificar_medicao
 from .models import Alerta, Equipamento, Manutencao, Medicao
 from .serializers import (
     AlertaSerializer,
