@@ -45,3 +45,21 @@ class Alerta(models.Model):
 
     def __str__(self):
         return f"{self.tipo} - {self.medicao}"
+
+class Manutencao(models.Model):
+    equipamento = models.ForeignKey(
+        Equipamento,
+        on_delete=models.CASCADE,
+        related_name="manutencoes",
+    )
+    descricao = models.CharField(max_length=200)
+    responsavel = models.CharField(max_length=100)
+    data = models.DateField()
+    concluida = models.BooleanField(default=False)
+
+    class Meta:
+        verbose_name = "Manutencao"
+        verbose_name_plural = "Manutencoes"
+
+    def __str__(self):
+        return f"{self.equipamento.codigo} - {self.descricao}"

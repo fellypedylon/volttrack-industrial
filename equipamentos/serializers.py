@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Alerta, Equipamento, Medicao
+from .models import Alerta, Equipamento, Medicao, Manutencao
 
 
 class EquipamentoSerializer(serializers.ModelSerializer):
@@ -43,4 +43,9 @@ class MedicaoSerializer(serializers.ModelSerializer):
 class AlertaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Alerta
+        fields = "__all__"
+
+class ManutencaoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Manutencao
         fields = "__all__"

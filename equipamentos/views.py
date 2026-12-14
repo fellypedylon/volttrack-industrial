@@ -3,9 +3,13 @@ from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from .models import Alerta, Equipamento, Medicao
-from .serializers import AlertaSerializer, EquipamentoSerializer, MedicaoSerializer
-from .alertas import verificar_medicao
+from .models import Alerta, Equipamento, Manutencao, Medicao
+from .serializers import (
+    AlertaSerializer,
+    EquipamentoSerializer,
+    ManutencaoSerializer,
+    MedicaoSerializer,
+)
 
 
 class EquipamentoViewSet(viewsets.ModelViewSet):
@@ -32,6 +36,10 @@ class MedicaoViewSet(viewsets.ModelViewSet):
 class AlertaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Alerta.objects.all().order_by("-criado_em")
     serializer_class = AlertaSerializer
+
+class ManutencaoViewSet(viewsets.ModelViewSet):
+    queryset = Manutencao.objects.all().order_by("-data")
+    serializer_class = ManutencaoSerializer
 
 @api_view(["GET"])
 def indicadores(request):
