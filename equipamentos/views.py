@@ -3,7 +3,6 @@ from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from .alertas import verificar_medicao
 from .models import Alerta, Equipamento, Manutencao, Medicao
 from .serializers import (
     AlertaSerializer,
@@ -24,15 +23,10 @@ class MedicaoViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        equipamento = self.request.query_params.get("equipamento")
-        if equipamento:
-            queryset = queryset.filter(equipamento_id=equipamento)
+        equipamento_id = self.request.query_params.get("equipamento")
+        if equipamento_id:
+            queryset = queryset.filter(equipamento_id=equipamento_id)
         return queryset
-
-    def perform_create(self, serializer):
-        medicao = serializer.save()
-        verificar_medicao(medicao)
-
 
 class AlertaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Alerta.objects.all().order_by("-criado_em")

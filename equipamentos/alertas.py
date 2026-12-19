@@ -3,6 +3,7 @@ from .models import Alerta
 def verificar_medicao(medicao):
     equipamento = medicao.equipamento
     alertas = []
+    medicao.alertas.all().delete()
 
     if medicao.temperatura > equipamento.temperatura_maxima:
         alertas.append(
